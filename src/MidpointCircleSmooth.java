@@ -222,21 +222,24 @@ class SmoothCanvas extends JPanel {
     }
 
     private void drawGridAndAxes(Graphics2D g2d) {
-        int range = 4000; // Buat grid membentang sangat luas agar tidak habis saat di-drag
-        int gridSpacing = 50; // Jarak antar garis grid 50 piksel
+        int spacing = 50;
+        int left = -(getWidth() / 2) - cameraX;
+        int top = -(getHeight() / 2) - cameraY;
+        int right = left + getWidth();
+        int bottom = top + getHeight();
 
-        // Garis Grid Tipis
         g2d.setColor(new Color(225, 225, 225));
-        for (int i = -range; i <= range; i += gridSpacing) {
-            g2d.drawLine(i, -range, i, range);
-            g2d.drawLine(-range, i, range, i);
+        for (int x = Math.floorDiv(left, spacing) * spacing; x < right; x += spacing) {
+            g2d.drawLine(x, top, x, bottom);
+        }
+        for (int y = Math.floorDiv(top, spacing) * spacing; y < bottom; y += spacing) {
+            g2d.drawLine(left, y, right, y);
         }
 
-        // Sumbu X dan Y Utama (Tebal)
         g2d.setColor(Color.BLACK);
         g2d.setStroke(new BasicStroke(2));
-        g2d.drawLine(-range, 0, range, 0); // Sumbu X
-        g2d.drawLine(0, -range, 0, range); // Sumbu Y
+        g2d.drawLine(left, 0, right, 0);
+        g2d.drawLine(0, top, 0, bottom);
     }
 
     // --- ALGORITMA MIDPOINT ---
